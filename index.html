@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input.error {
+            border-color: #e74c3c;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Регистрация</h1>
+        <p class="subtitle">Создайте новый аккаунт</p>
+
+        <form id="registerForm" novalidate>
+            <div class="form-group">
+                <label for="username">Имя пользователя</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    placeholder="Введите имя пользователя"
+                    autocomplete="username"
+                >
+                <span class="error-message" id="usernameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    placeholder="example@mail.com"
+                    autocomplete="email"
+                >
+                <span class="error-message" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Минимум 6 символов"
+                    autocomplete="new-password"
+                >
+                <span class="error-message" id="passwordError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Подтвердите пароль</label>
+                <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    name="confirmPassword" 
+                    placeholder="Повторите пароль"
+                    autocomplete="new-password"
+                >
+                <span class="error-message" id="confirmPasswordError"></span>
+            </div>
+
+            <button type="submit" id="submitBtn">Зарегистрироваться</button>
+        </form>
+
+        <div class="message" id="message"></div>
+
+        <p class="login-link">
+            Уже есть аккаунт? <a href="#" id="loginLink">Войти</a>
+        </p>
+    </div>
+
+    <script>
+        // ===== КОНФИГУРАЦИЯ =====
+        // Измените этот URL на адрес вашего FastAPI сервера
+        const API_BASE_URL = 'http://localhost:8000';
+        const REGISTER_ENDPOINT = '/api/register';
+
+        // ===== ЭЛЕМЕНТЫ =====
+        const form = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const messageEl = document.getElementById('message');
+        const loginLink = document.getElementById('loginLink');
+
+        const fields = {
+            username: document.getElementById('username'),
+            email: document.getElementById('email'),
+            password: document.getElementById('password'),
+            confirmPassword: document.getElementById('confirmPassword')
+        };
+
+        const errors = {
+            username: document.getElementById('usernameError'),
+            email: document.getElementById('emailError'),
+            password: document.getElementById('passwordError'),
+            confirmPassword: document.getElementById('confirmPasswordError')
+        };
+
+        // ===== УТИЛИТЫ =====
+        function showError(fieldName, text) {
+            fields[fieldName].classList.add('error');
+            errors[fieldName].textContent = text;
+            errors[fieldName].classList.add('show');
+        }
+
+        function clearError(fieldName) {
+            fields[fieldName].classList.remove('error');
+            errors[fieldName].textContent = '';
+            errors[fieldName].classList.remove('show');
+        }
+
+        function clearAllErrors() {
+            Object.keys(fields).forEach(clearError);
+        }
+
+        function showMessage(text, type) {
+            messageEl.textContent = text;
+            messageEl.className = `message ${type}`;
+        }
+
+        function hideMessage() {
+            messageEl.className = 'message';
+            messageEl.textContent = '';
+        }
+
+        function setLoading(isLoading) {
+            submitBtn.disabled = isLoading;
+            if (isLoading) {
+                submitBtn.innerHTML = '<span class="spinner"></span>Регистрация...';
+            } else {
+                submitBtn.textContent = 'Зарегистрироваться';
+            }
+        }
+
+        // ===== ВАЛИДАЦИЯ =====
+        function validateForm() {
+            clearAllErrors();
+            let isValid = true;
+
+            const username = fields.username.value.trim();
+            const email = fields.email.value.trim();
+            const password = fields.password.value;
+            const confirmPassword = fields.confirmPassword.value;
+
+            // Username
+            if (!username) {
+                showError('username', 'Введите имя пользователя');
+                isValid = false;
+            } else if (username.length < 3) {
+                showError('username', 'Минимум 3 символа');
+                isValid = false;
+            }
+
+            // Email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email) {
+                showError('email', 'Введите email');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                showError('email', 'Некорректный email');
+                isValid = false;
+            }
+
+            // Password
+            if (!password) {
+                showError('password', 'Введите пароль');
+                isValid = false;
+            } else if (password.length < 6) {
+                showError('password', 'Минимум 6 символов');
+                isValid = false;
+            }
+
+            // Confirm Password
+            if (!confirmPassword) {
+                showError('confirmPassword', 'Подтвердите пароль');
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                showError('confirmPassword', 'Пароли не совпадают');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // ===== ОТПРАВКА НА СЕРВЕР =====
+        async function registerUser(data) {
+            const response = await fetch(API_BASE_URL + REGISTER_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+
+            let result;
+            try {
+                result = await response.json();
+            } catch {
+                result = {};
+            }
+
+            if (!response.ok) {
+                const errorMsg = result.detail || result.message || `Ошибка ${response.status}`;
+                throw new Error(errorMsg);
+            }
+
+            return result;
+        }
+
+        // ===== ОБРАБОТЧИК ФОРМЫ =====
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideMessage();
+
+            if (!validateForm()) return;
+
+            const payload = {
+                username: fields.username.value.trim(),
+                email: fields.email.value.trim(),
+                password: fields.password.value
+            };
+
+            setLoading(true);
+
+            try {
+                const result = await registerUser(payload);
+
+                showMessage(
+                    result.message || 'Регистрация успешна! Теперь вы можете войти.',
+                    'success'
+                );
+
+                form.reset();
+
+            } catch (error) {
+                showMessage(error.message || 'Не удалось зарегистрироваться. Попробуйте позже.', 'error');
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // Очистка ошибки при вводе
+        Object.keys(fields).forEach(name => {
+            fields[name].addEventListener('input', () => clearError(name));
+        });
+
+        // Заглушка для ссылки "Войти"
+        loginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            // TODO: здесь можно перенаправить на страницу входа
+            showMessage('Страница входа пока не реализована', 'error');
+        });
+    </script>
+</body>
+</html>
