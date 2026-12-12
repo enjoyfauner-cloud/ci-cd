@@ -28,4 +28,4 @@ jobs:
           pip install pytest
 
       - name: Tests
-        run: pytest
+        run: pytest tests/
