@@ -19,7 +19,7 @@ class RegisterData(BaseModel):
     email: EmailStr
     password: str
 
-@app.post("/api/register")
+@app.post("/api/register", status_code = 201)
 async def register(data: RegisterData):
     if data.username in users_db:
         raise HTTPException(status_code=400, detail="Пользователь с таким именем уже существует")
